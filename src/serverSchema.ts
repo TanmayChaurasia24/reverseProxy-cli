@@ -1,4 +1,3 @@
-import { url } from "inspector";
 import { z } from "zod";
 
 export const workerMessageSchema = z.object({
@@ -6,7 +5,14 @@ export const workerMessageSchema = z.object({
     headers: z.any(),
     body: z.any(),
     url: z.string(),
-
-})
+});
 
 export type WorkerMessageType = z.infer<typeof workerMessageSchema>;
+
+export interface WorkerResponse {
+    statusCode?: number;
+    headers?: any;
+    body?: any;
+    errorCode?: number;
+    error?: string;
+}
